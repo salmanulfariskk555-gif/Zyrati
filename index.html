@@ -18,7 +18,7 @@ main{position:relative;z-index:1;width:min(100%,920px);margin:auto}
 .topline{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:clamp(24px,4vw,42px);font:9px/1.4 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-light)}
 .topline:before,.topline:after{content:"";width:clamp(24px,6vw,68px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .topline:after{transform:rotate(180deg)}
-.logo-plaque{width:min(100%,440px);min-height:clamp(118px,16vw,165px);margin:0 auto;display:grid;place-items:center;padding:clamp(10px,1.8vw,18px);background:linear-gradient(135deg,#fffdf7,#eee7d8);border:1px solid rgba(225,203,157,.8);box-shadow:0 14px 38px rgba(0,0,0,.22);overflow:hidden}
+.logo-plaque{width:fit-content;max-width:100%;min-height:0;margin:0 auto;display:grid;place-items:center;padding:8px 10px;background:linear-gradient(135deg,#fffdf7,#eee7d8);border:1px solid rgba(225,203,157,.8);box-shadow:0 14px 38px rgba(0,0,0,.22);overflow:hidden}
 .brand-logo{display:block;width:100%;max-width:390px;height:auto;max-height:145px;object-fit:contain;opacity:0;transform:translateY(14px) scale(.96);animation:logoEnter 1.4s cubic-bezier(.2,.7,.2,1) .12s forwards,logoBreath 6s ease-in-out 1.7s infinite}
 @keyframes logoEnter{to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes logoBreath{0%,100%{filter:drop-shadow(0 0 0 rgba(201,167,101,0))}50%{filter:drop-shadow(0 5px 9px rgba(154,119,54,.18))}}
@@ -32,7 +32,7 @@ h1{margin:0;color:var(--gold-light);font-size:clamp(34px,6.4vw,66px);font-weight
  body{padding:13px}
  .shell{padding:32px 17px 30px}
  .topline{font-size:8px;letter-spacing:.23em;margin-bottom:24px}
- .logo-plaque{width:min(100%,330px);min-height:105px;padding:9px}
+ .logo-plaque{width:fit-content;max-width:100%;min-height:0;padding:7px 9px}
  .brand-logo{max-width:290px;max-height:95px}
  .brandline{font-size:8px;letter-spacing:.23em;margin-top:14px}
  .rule{margin:25px auto}
