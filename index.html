@@ -20,7 +20,7 @@ body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-
 .header-note{font-size:10px;letter-spacing:.18em;color:var(--green);font-weight:700;border:1px solid #d9c99f;padding:11px 15px;white-space:nowrap}
 .menu{display:none;border:0;background:none;font-size:25px;color:var(--green)}
 .hero{width:100%;height:auto;min-height:0;max-height:none;position:relative;overflow:hidden;background:#102d20;display:block;line-height:0}
-.hero video{position:relative;inset:auto;width:100%;height:auto;object-fit:contain;object-position:center;display:block;background:#102d20}
+.hero video{position:relative;inset:auto;width:100%;height:auto;object-fit:contain;object-position:center;display:block;background:#102d20}.video-play{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(16,45,32,.82);color:#fff;padding:15px 24px;font:700 11px Arial,sans-serif;letter-spacing:.16em;cursor:pointer}.video-play[hidden]{display:none}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,22,13,.70),rgba(5,22,13,.22) 68%,rgba(5,22,13,.08))}
 .hero-copy{position:absolute;z-index:1;left:6%;top:50%;transform:translateY(-50%);color:#fff;width:min(1180px,88%);margin:0;padding:25px 0;text-shadow:0 2px 16px rgba(0,0,0,.28)}
 .hero-copy .eyebrow{font-size:10px;letter-spacing:.3em;color:#ead7a8;font-weight:700;text-transform:uppercase}
@@ -64,7 +64,7 @@ footer{background:var(--deep);color:#eee;text-align:center;padding:18px 16px;fon
 </header>
 <main>
 <section class="hero" id="about" aria-label="ZYRATI Herbs coming soon">
-<video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/zyrati-logo.jpg" aria-label="ZYRATI Herbs brand video"><source src="assets/zyrati-intro.mp4" type="video/mp4"></video>
+<video id="brandVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" controls poster="assets/zyrati-logo.jpg" aria-label="ZYRATI Herbs brand video"><source src="assets/zyrati-intro.mp4" type="video/mp4"></video><button class="video-play" id="videoPlay" type="button" hidden>▶ PLAY VIDEO</button>
 <div class="hero-copy"><div class="eyebrow">A New Beauty Experience</div><h1>Coming Soon</h1><div class="line"></div><p>The Science of Beauty · ZYRATI™ HERBS</p></div>
 </section>
 <section class="categories" id="identity">
@@ -83,6 +83,6 @@ footer{background:var(--deep);color:#eee;text-align:center;padding:18px 16px;fon
 <section class="brand-note"><strong>The Science of Beauty</strong><p>ZYRATI™ HERBS · A NEW BEAUTY EXPERIENCE</p></section>
 </main>
 <footer id="footer">© <span id="year"></span> ZYRATI™ HERBS. ALL RIGHTS RESERVED.</footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();const v=document.getElementById('brandVideo');const b=document.getElementById('videoPlay');function tryPlay(){const p=v.play();if(p&&p.catch){p.catch(()=>{b.hidden=false;});}}b.addEventListener('click',()=>{v.play().then(()=>{b.hidden=true;}).catch(()=>{b.hidden=false;});});v.addEventListener('playing',()=>{b.hidden=true;});v.addEventListener('error',()=>{b.hidden=false;b.textContent='VIDEO UNAVAILABLE';});window.addEventListener('load',tryPlay);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v.paused)tryPlay();});</script>
 </body>
 </html>
