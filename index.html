@@ -3,18 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
-<title>Zyrati™ Herbs</title>
+<meta name="theme-color" content="#173d2b">
+<meta name="description" content="Discover Zyrati Herbs — The Science of Beauty.">
+<title>Zyrati™ Herbs | The Science of Beauty</title>
 <style>
+:root{--forest:#173d2b;--deep:#102d20;--gold:#c6a45a;--cream:#f8f6ef;--ink:#20251f}
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
-body{min-height:100svh}
-.fullscreen-video{position:fixed;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#000}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+.announcement{height:34px;display:flex;align-items:center;overflow:hidden;background:var(--forest);color:#fff;font-size:11px;font-weight:700;letter-spacing:.09em;white-space:nowrap}
+.announcement-track{display:flex;min-width:max-content;gap:48px;align-items:center;animation:marquee 32s linear infinite;padding-left:24px}
+.announcement span:before{content:"✦";color:var(--gold);margin-right:10px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,64px);background:#fff;border-bottom:1px solid #eee;position:relative;z-index:5}
+.brand{display:flex;align-items:center;min-width:150px}
+.brand img{width:142px;height:60px;object-fit:contain;display:block}
+.nav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,38px);font-size:12px;font-weight:700;letter-spacing:.08em;color:#333}
+.nav a{transition:color .2s}
+.nav a:hover{color:#9a7a36}
+.actions{display:flex;align-items:center;gap:20px;font-size:20px;color:#303a32;min-width:150px;justify-content:flex-end}
+.actions a{display:inline-flex;align-items:center;justify-content:center;width:25px;height:30px}
+.menu-toggle{display:none;border:0;background:none;font-size:25px;color:var(--forest)}
+.hero{width:100%;height:min(68vw,690px);min-height:390px;max-height:690px;position:relative;overflow:hidden;background:#101b14}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.12),transparent 55%)}
+.categories{padding:34px clamp(16px,5vw,76px) 42px;background:#fff}
+.section-heading{text-align:center;margin:0 0 26px}
+.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#9a7a36;font-weight:700}
+.section-heading h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(22px,2.4vw,30px);margin:8px 0 0;color:var(--forest)}
+.category-list{display:grid;grid-template-columns:repeat(5,minmax(90px,1fr));gap:clamp(12px,3vw,38px);max-width:1050px;margin:auto}
+.category{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-size:12px;font-weight:700;color:#3b423c}
+.category-art{width:clamp(82px,10vw,118px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid #d9c99f;background:radial-gradient(circle at 35% 28%,#fff 0,#f4efdf 55%,#e5d9bd 100%);box-shadow:0 3px 14px rgba(31,54,37,.08);color:var(--forest);font-family:Georgia,serif;font-size:25px;position:relative}
+.category-art:after{content:"";position:absolute;inset:7px;border:1px solid rgba(154,122,54,.38);border-radius:50%}
+.category:hover .category-art{transform:translateY(-4px);transition:transform .2s}
+.brand-note{background:var(--cream);text-align:center;padding:54px 20px 58px}
+.brand-note p{margin:0;color:#9a7a36;letter-spacing:.22em;font-size:10px;font-weight:700}
+.brand-note h2{font-family:Georgia,serif;font-size:clamp(25px,3vw,38px);font-weight:400;color:var(--forest);margin:12px 0}
+.brand-note .rule{width:54px;height:1px;background:var(--gold);margin:18px auto}
+footer{background:var(--deep);color:#eee;text-align:center;padding:22px 16px;font-size:10px;letter-spacing:.12em}
+@media(max-width:760px){
+ .header{height:70px;padding:0 17px}.brand{min-width:0}.brand img{width:116px;height:54px}
+ .menu-toggle{display:block;order:3}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:22px;flex-direction:column;gap:22px;border-top:1px solid #eee;box-shadow:0 12px 18px rgba(0,0,0,.08)}
+ .nav.open{display:flex}.actions{min-width:0;margin-left:auto;margin-right:15px;gap:12px;font-size:18px}
+ .actions .account{display:none}.hero{height:70vh;min-height:440px;max-height:none}.hero video{object-position:center}
+ .categories{padding:30px 12px 34px}.category-list{grid-template-columns:repeat(3,minmax(80px,1fr));row-gap:24px}.category{font-size:11px}
+ .category-art{width:88px}.brand-note{padding:42px 18px}
+}
+@media(prefers-reduced-motion:reduce){.announcement-track{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<video class="fullscreen-video" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="Zyrati Herbs brand video">
-  <source src="assets/zyrati-intro.mp4" type="video/mp4">
-</video>
+<div class="announcement" aria-label="Store announcements">
+  <div class="announcement-track">
+    <span>THE SCIENCE OF BEAUTY</span><span>ROOTED IN NATURE</span><span>DISCOVER ZYRATI HERBS</span><span>THE SCIENCE OF BEAUTY</span><span>ROOTED IN NATURE</span><span>DISCOVER ZYRATI HERBS</span>
+    <span>THE SCIENCE OF BEAUTY</span><span>ROOTED IN NATURE</span><span>DISCOVER ZYRATI HERBS</span><span>THE SCIENCE OF BEAUTY</span><span>ROOTED IN NATURE</span><span>DISCOVER ZYRATI HERBS</span>
+  </div>
+</div>
+<header class="header">
+  <a class="brand" href="#" aria-label="Zyrati Herbs home"><img src="assets/zyrati-logo.jpg" alt="Zyrati Herbs"></a>
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <a href="#categories">SHOP BY CATEGORY</a>
+    <a href="#story">OUR STORY</a>
+    <a href="#story">THE SCIENCE OF BEAUTY</a>
+    <a href="#footer">CONTACT</a>
+  </nav>
+  <div class="actions" aria-label="Store actions">
+    <a href="#categories" aria-label="Search">⌕</a>
+    <a class="account" href="#footer" aria-label="Account">♙</a>
+    <a href="#categories" aria-label="Shopping bag">♧</a>
+  </div>
+  <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="const n=document.getElementById('mainNav');const o=n.classList.toggle('open');this.setAttribute('aria-expanded',String(o))">☰</button>
+</header>
+<main>
+  <section class="hero" aria-label="Zyrati Herbs brand introduction">
+    <video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/zyrati-logo.jpg" aria-label="Zyrati Herbs brand video">
+      <source src="assets/zyrati-intro.mp4" type="video/mp4">
+    </video>
+  </section>
+  <section class="categories" id="categories">
+    <div class="section-heading"><div class="eyebrow">Explore Zyrati</div><h2>Discover Our World</h2></div>
+    <div class="category-list">
+      <a class="category" href="#story"><span class="category-art">Z</span><span>Herbal Care</span></a>
+      <a class="category" href="#story"><span class="category-art">✧</span><span>Skin Care</span></a>
+      <a class="category" href="#story"><span class="category-art">❋</span><span>Hair Care</span></a>
+      <a class="category" href="#story"><span class="category-art">✿</span><span>Body Care</span></a>
+      <a class="category" href="#story"><span class="category-art">✦</span><span>Explore All</span></a>
+    </div>
+  </section>
+  <section class="brand-note" id="story">
+    <p>ZYRATI™ HERBS</p><div class="rule"></div><h2>The Science of Beauty</h2>
+    <p>INSPIRED BY NATURE · MADE FOR YOU</p>
+  </section>
+</main>
+<footer id="footer">© <span id="year"></span> ZYRATI™ HERBS. ALL RIGHTS RESERVED.</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>
